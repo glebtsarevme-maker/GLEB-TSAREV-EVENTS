@@ -108,7 +108,38 @@ export const translations = {
     lblJackOfSpades: "JACK_OF_SPADES [J♠]",
     lblTouch: "TOUCH",
     textGone: "Gone.",
-    textOrIsIt: "Or is it?"
+    textOrIsIt: "Or is it?",
+
+    // Promo Code in Booking Form
+    labelPromoCode: "PROMO CODE (OPTIONAL)",
+    placeholderPromoCode: "Enter promo code",
+    promoAppliedConfirm: "VIRELLE10 — 10% discount applied",
+
+    // Virelle Special Offer Page
+    virelleCollab: "GLEB TS × VIRELLE",
+    virelleHeroTitle: "YOU FOUND A MAGIC CARD.",
+    virelleHeroSubtitle: "A special offer for the guests of VIRELLE.",
+    virelleDiscountBadge: "10% OFF",
+    virelleDiscountTitle: "Your next magic experience.",
+    virelleDiscountShare: "Keep the magic for yourself or share it with someone special.",
+    virellePromoLabel: "PROMO CODE",
+    virelleExploreBtn: "EXPLORE YOUR OFFER",
+    virelleOfferTag: "EXCLUSIVE INVITATION",
+    virelleOfferTitle: "SPECIAL OFFER",
+    virelleOriginalPrice: "Original price",
+    virelleSpecialPrice: "Special offer",
+    virelleTier1Title: "Close-Up Magic Experience",
+    virelleTier2Title: "Intimate Magic Show",
+    virelleTier3Title: "Complete Magic Experience",
+    virelleTermsTitle: "OFFER TERMS",
+    virelleTerm1: "10% discount on performance booking.",
+    virelleTerm2: "Promo code is valid for one year (04.12.2026 - 04.12.2027).",
+    virelleTerm3: "The offer can be shared with other people.",
+    virelleTerm4: "Booking is subject to availability of the selected date.",
+    virelleTerm5: "Discount cannot be combined with other special offers.",
+    virelleBookBtn: "BOOK YOUR MAGIC EXPERIENCE",
+    virelleCopied: "COPIED",
+    virelleBackToSite: "MAIN SITE"
   },
   LT: {
     // Nav
@@ -215,7 +246,38 @@ export const translations = {
     lblJackOfSpades: "PIKŲ VALETAS [V♠]",
     lblTouch: "PALIESK",
     textGone: "Dingo.",
-    textOrIsIt: "Ar tikrai?"
+    textOrIsIt: "Ar tikrai?",
+
+    // Promo Code in Booking Form
+    labelPromoCode: "PROMO KODAS (NEPRIVALOMA)",
+    placeholderPromoCode: "Įveskite nuolaidos kodą",
+    promoAppliedConfirm: "VIRELLE10 — 10% nuolaida pritaikyta",
+
+    // Virelle Special Offer Page
+    virelleCollab: "GLEB TS × VIRELLE",
+    virelleHeroTitle: "RADOTE MAGIJOS KORTĄ.",
+    virelleHeroSubtitle: "Specialus pasiūlymas VIRELLE svečiams.",
+    virelleDiscountBadge: "10% NUOLAIDA",
+    virelleDiscountTitle: "Jūsų kitai magijos patirčiai.",
+    virelleDiscountShare: "Pasilikite magiją sau arba pasidalykite ja su ypatingu žmogumi.",
+    virellePromoLabel: "PROMO KODAS",
+    virelleExploreBtn: "PERŽIŪRĖTI PASIŪLYMĄ",
+    virelleOfferTag: "IŠSKIRTINIS KVIETIMAS",
+    virelleOfferTitle: "SPECIALUS PASIŪLYMAS",
+    virelleOriginalPrice: "Įprasta kaina",
+    virelleSpecialPrice: "Specialus pasiūlymas",
+    virelleTier1Title: "Mikromagijos patirtis (Close-Up)",
+    virelleTier2Title: "Kamerinis magijos šou",
+    virelleTier3Title: "Pilna magijos programa",
+    virelleTermsTitle: "PASIŪLYMO SĄLYGOS",
+    virelleTerm1: "10% nuolaida pasirodymo užsakymui.",
+    virelleTerm2: "Promo kodas galioja vienerius metus (04.12.2026 - 04.12.2027).",
+    virelleTerm3: "Pasiūlymu galima dalintis su kitais žmonėmis.",
+    virelleTerm4: "Rezervacija priklauso nuo pasirinktos datos užimtumo.",
+    virelleTerm5: "Nuolaida nesumuojama su kitais specialiais pasiūlymais.",
+    virelleBookBtn: "UŽSAKYTI MAGIJOS PATIRTĮ",
+    virelleCopied: "NUKOPIJUOTA",
+    virelleBackToSite: "PAGRINDINIS PUSLAPIS"
   },
   RU: {
     // Nav
@@ -322,7 +384,38 @@ export const translations = {
     lblJackOfSpades: "ПИКОВЫЙ ВАЛЕТ [В♠]",
     lblTouch: "НАЖМИ",
     textGone: "Исчез.",
-    textOrIsIt: "Или нет?"
+    textOrIsIt: "Или нет?",
+
+    // Promo Code in Booking Form
+    labelPromoCode: "ПРОМОКОД (НЕОБЯЗАТЕЛЬНО)",
+    placeholderPromoCode: "Введите промокод",
+    promoAppliedConfirm: "VIRELLE10 — скидка 10% применена",
+
+    // Virelle Special Offer Page
+    virelleCollab: "GLEB TS × VIRELLE",
+    virelleHeroTitle: "ВЫ НАШЛИ МАГИЧЕСКУЮ КАРТУ.",
+    virelleHeroSubtitle: "Специальное предложение для гостей VIRELLE.",
+    virelleDiscountBadge: "СКИДКА 10%",
+    virelleDiscountTitle: "На ваше следующее иллюзионное шоу.",
+    virelleDiscountShare: "Оставьте магию себе или поделитесь ею с кем-то особенным.",
+    virellePromoLabel: "ПРОМОКОД",
+    virelleExploreBtn: "ОТКРЫТЬ ПРЕДЛОЖЕНИЕ",
+    virelleOfferTag: "ЗАКРЫТАЯ ПРИВИЛЕГИЯ",
+    virelleOfferTitle: "СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ",
+    virelleOriginalPrice: "Обычная цена",
+    virelleSpecialPrice: "Спецпредложение",
+    virelleTier1Title: "Микромагия (Close-Up)",
+    virelleTier2Title: "Камерное иллюзионное шоу",
+    virelleTier3Title: "Полная иллюзионная программа",
+    virelleTermsTitle: "УСЛОВИЯ ПРЕДЛОЖЕНИЯ",
+    virelleTerm1: "Скидка 10% на заказ выступления.",
+    virelleTerm2: "Промокод действует в течение одного года (04.12.2026 - 04.12.2027).",
+    virelleTerm3: "Предложением можно поделиться с другими людьми.",
+    virelleTerm4: "Бронирование зависит от доступности выбранной даты.",
+    virelleTerm5: "Скидка не суммируется с другими специальными предложениями.",
+    virelleBookBtn: "ЗАБРОНИРОВАТЬ ВЫСТУПЛЕНИЕ",
+    virelleCopied: "СКОПИРОВАНО",
+    virelleBackToSite: "ОСНОВНОЙ САЙТ"
   }
 };
 

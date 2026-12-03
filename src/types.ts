@@ -5,6 +5,7 @@ export interface BookingInquiry {
   location: string;
   eventType: string;
   guestsCount: string;
+  promoCode?: string;
   additionalDetails: string;
 }
 

@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Send, CheckCircle2, Calendar, MapPin, Users, Mail, User, Info, FileText } from "lucide-react";
+import { Send, CheckCircle2, Calendar, MapPin, Users, Mail, User, Info, FileText, Tag, Check } from "lucide-react";
 import { BookingInquiry } from "../types";
 import { useLanguage } from "../context/LanguageContext";
 
 interface BookingFormProps {
   selectedEventType: string;
+  initialPromoCode?: string;
 }
 
-export default function BookingForm({ selectedEventType }: BookingFormProps) {
+export default function BookingForm({ selectedEventType, initialPromoCode = "" }: BookingFormProps) {
   const { t } = useLanguage();
   const [formData, setFormData] = useState<BookingInquiry>({
     name: "",
@@ -17,6 +18,7 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
     location: "",
     eventType: "Corporate",
     guestsCount: "Gala (50–150 Guests)",
+    promoCode: initialPromoCode,
     additionalDetails: "",
   });
 
@@ -29,15 +31,22 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
   useEffect(() => {
     if (selectedEventType) {
       // Find matching type based on experience title select
-      if (selectedEventType.includes("PRIVATE")) {
+      if (selectedEventType.includes("PRIVATE") || selectedEventType.includes("Close-Up") || selectedEventType.includes("Intimate")) {
         setFormData((prev) => ({ ...prev, eventType: "Private" }));
-      } else if (selectedEventType.includes("CORPORATE")) {
+      } else if (selectedEventType.includes("CORPORATE") || selectedEventType.includes("Complete")) {
         setFormData((prev) => ({ ...prev, eventType: "Corporate" }));
       } else if (selectedEventType.includes("THEATRE") || selectedEventType.includes("FESTIVALS")) {
         setFormData((prev) => ({ ...prev, eventType: "Stage" }));
       }
     }
   }, [selectedEventType]);
+
+  // Pre-fill promo code when coming from special offer page
+  useEffect(() => {
+    if (initialPromoCode) {
+      setFormData((prev) => ({ ...prev, promoCode: initialPromoCode }));
+    }
+  }, [initialPromoCode]);
 
   // Load bookings from localStorage
   useEffect(() => {
@@ -66,6 +75,13 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
     setSubmitError(null);
 
     try {
+      const normalizedPromo = (formData.promoCode || "").trim().toUpperCase();
+      const promoPayload = normalizedPromo
+        ? normalizedPromo === "VIRELLE10"
+          ? "VIRELLE10 (10% discount applied)"
+          : normalizedPromo
+        : "None";
+
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -74,7 +90,7 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
         },
         body: JSON.stringify({
           access_key: "9ef5438a-4448-4ca3-9fb1-a2c8cb9c264b",
-          subject: `New Event Inquiry: ${formData.eventType} from ${formData.name}`,
+          subject: `New Event Inquiry: ${formData.eventType} from ${formData.name}${normalizedPromo ? ` [${normalizedPromo}]` : ""}`,
           from_name: "Gleb Tsarev Magic Website",
           name: formData.name,
           email: formData.email,
@@ -82,6 +98,7 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
           location: formData.location || "TBD",
           "Event Format": formData.eventType,
           "Approximate Attendance": formData.guestsCount,
+          "Promo Code": promoPayload,
           message: formData.additionalDetails || "No additional details provided."
         })
       });
@@ -115,11 +132,14 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
       location: "",
       eventType: "Corporate",
       guestsCount: "Gala (50–150 Guests)",
+      promoCode: initialPromoCode || "",
       additionalDetails: "",
     });
     setSubmitError(null);
     setIsSubmitted(false);
   };
+
+  const isVirellePromoApplied = (formData.promoCode || "").trim().toUpperCase() === "VIRELLE10";
 
   const getEventName = (key: string) => {
     switch (key) {
@@ -299,6 +319,39 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
                   </div>
                 </div>
 
+                {/* Promo Code (Optional) */}
+                <div className="space-y-1.5">
+                  <label className="text-[10px] text-zinc-400 font-mono tracking-wider uppercase block">{t("labelPromoCode")}</label>
+                  <div className="relative font-mono">
+                    <Tag className="absolute left-3 top-2.5 w-4 h-4 text-zinc-600" />
+                    <input
+                      type="text"
+                      name="promoCode"
+                      value={formData.promoCode || ""}
+                      onChange={handleChange}
+                      placeholder={t("placeholderPromoCode")}
+                      className={`w-full bg-black/60 border rounded px-3 py-2 pl-9 text-sm text-white focus:outline-none focus:ring-1 transition-all uppercase placeholder:normal-case tracking-widest ${
+                        isVirellePromoApplied
+                          ? "border-emerald-500/50 focus:border-emerald-400 focus:ring-emerald-500/30"
+                          : "border-white/10 focus:border-blue-500 focus:ring-blue-500/30"
+                      }`}
+                    />
+                  </div>
+                  <AnimatePresence>
+                    {isVirellePromoApplied && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="flex items-center gap-1.5 pt-1 text-xs font-mono text-emerald-400 tracking-wide"
+                      >
+                        <Check className="w-3.5 h-3.5 shrink-0" />
+                        <span>{t("promoAppliedConfirm")}</span>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
                 {/* Additional Details Textarea */}
                 <div className="space-y-1.5">
                   <label className="text-[10px] text-zinc-400 font-mono tracking-wider uppercase block">{t("labelTextarea")}</label>
@@ -397,9 +450,14 @@ export default function BookingForm({ selectedEventType }: BookingFormProps) {
               {pastInquiries.slice(0, 3).map((inquiry, idx) => (
                 <div key={idx} className="bg-white/[0.02] border border-white/5 rounded-lg p-4 flex flex-col md:flex-row justify-between md:items-center gap-3">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs font-semibold text-white uppercase tracking-wider">{inquiry.name}</span>
                       <span className="text-[9px] bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2 py-0.5 rounded font-mono font-semibold uppercase">{inquiry.eventType}</span>
+                      {inquiry.promoCode && inquiry.promoCode.trim() && (
+                        <span className="text-[9px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded font-mono font-semibold uppercase">
+                          {inquiry.promoCode.trim().toUpperCase()}
+                        </span>
+                      )}
                     </div>
                     <div className="text-[10px] text-zinc-550 mt-1 flex items-center gap-3">
                       <span className="flex items-center gap-1"><MapPin className="w-2.5 h-2.5" /> {inquiry.location || "TBD"}</span>

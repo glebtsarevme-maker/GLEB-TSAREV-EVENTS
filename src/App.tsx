@@ -22,12 +22,32 @@ import BookingForm from "./components/BookingForm";
 import DisintegratingPortrait from "./components/DisintegratingPortrait";
 import { useLanguage } from "./context/LanguageContext";
 import CDCard from "./components/CDCard";
+import VirelleOfferPage from "./components/VirelleOfferPage";
+
+const checkVirellePath = () => {
+  try {
+    return window.location.pathname.replace(/\/+$/, "").toLowerCase() === "/virelle";
+  } catch {
+    return false;
+  }
+};
 
 export default function App() {
   const { language, setLanguage, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedPresetType, setSelectedPresetType] = useState<string>("");
   const [isPromoOpen, setIsPromoOpen] = useState(false);
+  const [isVirelleRoute, setIsVirelleRoute] = useState<boolean>(checkVirellePath);
+  const [appliedPromoCode, setAppliedPromoCode] = useState<string>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = params.get("code") || params.get("promoCode");
+      if (urlCode) return urlCode.toUpperCase();
+      return sessionStorage.getItem("gleb_ts_promo_code") || "";
+    } catch {
+      return "";
+    }
+  });
 
   const aboutRef = useRef<HTMLDivElement>(null);
   const experiencesRef = useRef<HTMLDivElement>(null);
@@ -35,16 +55,46 @@ export default function App() {
 
   React.useEffect(() => {
     const handleUrlCheck = () => {
+      setIsVirelleRoute(checkVirellePath());
       const hash = window.location.hash;
       const params = new URLSearchParams(window.location.search);
       if (hash === "#promo" || params.has("promo")) {
         setIsPromoOpen(true);
       }
+      if (hash === "#booking") {
+        setTimeout(() => {
+          bookingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
     };
     handleUrlCheck();
     window.addEventListener("hashchange", handleUrlCheck);
-    return () => window.removeEventListener("hashchange", handleUrlCheck);
+    window.addEventListener("popstate", handleUrlCheck);
+    return () => {
+      window.removeEventListener("hashchange", handleUrlCheck);
+      window.removeEventListener("popstate", handleUrlCheck);
+    };
   }, []);
+
+  React.useEffect(() => {
+    const defaultTitle = "Gleb Ts — World Champion Illusionist | A World Behind The World";
+    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+
+    if (isVirelleRoute) {
+      document.title = "GLEB TS × VIRELLE — Special Offer";
+      if (!robotsMeta) {
+        robotsMeta = document.createElement("meta");
+        robotsMeta.name = "robots";
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.content = "noindex, nofollow";
+    } else {
+      document.title = defaultTitle;
+      if (robotsMeta && robotsMeta.content === "noindex, nofollow") {
+        robotsMeta.remove();
+      }
+    }
+  }, [isVirelleRoute]);
 
   // Safe import for the portrait using import.meta.url
   const glebPortrait = new URL("./assets/images/regenerated_image_1782918612668.jpg", import.meta.url).href;
@@ -88,6 +138,38 @@ export default function App() {
     setSelectedPresetType(title);
     bookingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  const handleBookFromVirelle = (presetTitle?: string) => {
+    setAppliedPromoCode("VIRELLE10");
+    try {
+      sessionStorage.setItem("gleb_ts_promo_code", "VIRELLE10");
+    } catch {
+      // ignore
+    }
+    if (presetTitle) {
+      setSelectedPresetType(presetTitle);
+    }
+    window.history.pushState({}, "", "/#booking");
+    setIsVirelleRoute(false);
+    setTimeout(() => {
+      bookingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
+
+  const handleGoToMainSite = () => {
+    window.history.pushState({}, "", "/");
+    setIsVirelleRoute(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  if (isVirelleRoute) {
+    return (
+      <VirelleOfferPage
+        onBookWithOffer={handleBookFromVirelle}
+        onGoToMainSite={handleGoToMainSite}
+      />
+    );
+  }
 
   return (
     <div className="relative min-h-screen selection:bg-blue-600/30 selection:text-white">
@@ -457,7 +539,7 @@ export default function App() {
           </div>
 
           {/* Fully Managed contact component */}
-          <BookingForm selectedEventType={selectedPresetType} />
+          <BookingForm selectedEventType={selectedPresetType} initialPromoCode={appliedPromoCode} />
 
         </div>
       </section>
